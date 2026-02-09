@@ -1,0 +1,163 @@
+:root {
+    --primary: #FFD700;
+    --accent: #00d4ff;
+    --dark: #0f172a;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Glass Navigation */
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed;
+    width: 84%;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+.logo span { color: var(--primary); }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1541339907198-e08756defe93?auto=format&fit=crop&q=80') no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, #0f172ae6, #0f172a4d);
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    padding: 0 8%;
+    z-index: 2;
+}
+
+.hero-text h1 { font-size: 4rem; line-height: 1.1; margin: 20px 0; }
+.gradient-text {
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* The Registration Card */
+.glass-form {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 400px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.input-group input, select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    color: white;
+    outline: none;
+}
+
+/* Shiny Button Animation */
+.shiny-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, #FFD700, #ffae00);
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.shiny-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+}
+
+/* --- Navigation Link Hover Effects --- */
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: white; /* Base color */
+    transition: all 0.3s ease; /* Smooth transition for everything */
+    margin: 0 15px;
+    padding: 5px 0;
+}
+
+/* Effect: Change color and lift slightly */
+.nav-links a:hover {
+    color: var(--primary); /* Gold color from previous steps */
+    transform: translateY(-2px);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); /* Glowing effect */
+}
+
+/* Effect: Modern Underline growth */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%; /* Underline grows from left to right on hover */
+}
+
+/* --- Logo Hover Effect --- */
+.logo {
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.02); /* Slight zoom on the whole logo group */
+}
+
+.logo span {
+    transition: color 0.3s ease;
+}
+
+.logo:hover span {
+    color: var(--accent); /* Change the 'Chennai' color on hover */
+}
+
+/* --- Button (Apply Now) Special Hover --- */
+.cta-nav:hover {
+    background: white !important;
+    color: var(--dark) !important;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+}
